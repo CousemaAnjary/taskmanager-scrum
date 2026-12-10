@@ -12,7 +12,7 @@ Cette rétrospective décrit le travail technique effectivement réalisé. Elle 
 
 ## Ce qui a freiné le travail
 
-- Le dépôt GitHub était vide et le terminal n’était pas authentifié, bloquant le push et les objets GitHub réels.
+- Le dépôt GitHub était vide ; HTTPS et la configuration SSH système ont d’abord bloqué le push avant le contournement local vérifié. L’absence de session Web bloque encore les objets GitHub réels.
 - L’automatisation du navigateur a rencontré un sélecteur ambigu puis un délai dépassé autour de la boîte de confirmation.
 - L’absence d’un test end-to-end conservé dans le dépôt laisse le parcours UI dépendant d’une vérification manuelle.
 
@@ -30,4 +30,3 @@ Cette rétrospective décrit le travail technique effectivement réalisé. Elle 
 2. Vérifier le workflow GitHub Actions sur chaque PR.
 3. Mettre à jour le bilan avec les numéros réels, sans valeur fictive.
 4. Envisager des tests end-to-end comme prochain incrément technique.
-

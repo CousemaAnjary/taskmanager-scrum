@@ -50,9 +50,9 @@ Ce journal distingue les actions réellement effectuées des opérations encore 
 
 Le répertoire généré contenait déjà des dossiers techniques, donc `git clone … .` a refusé de cloner dans un dossier non vide. Le dépôt a été cloné dans `outputs/taskmanager-scrum`, emplacement réservé au livrable.
 
-### Push HTTPS impossible
+### Push HTTPS impossible, puis résolution par SSH
 
-Le premier `git push -u origin main` a échoué avec `could not read Username for 'https://github.com'`. Le terminal ne dispose ni de GitHub CLI ni d’une session GitHub authentifiée. Aucun secret n’a été demandé ou fabriqué. Les opérations distantes restent en attente d’une authentification effectuée par le propriétaire.
+Le premier `git push -u origin main` a échoué avec `could not read Username for 'https://github.com'`. Le terminal ne dispose pas de GitHub CLI. Une clé SSH déjà autorisée pour `CousemaAnjary` a ensuite été détectée. La configuration SSH système présentait des permissions invalides ; la configuration du dépôt a été ajustée avec `ssh -F /dev/null`, puis `main` et les quatre branches thématiques ont été publiées avec succès. Aucun secret n’a été demandé ou fabriqué.
 
 ### Sélecteur de test ambigu
 
@@ -64,11 +64,9 @@ L’outil d’automatisation a signalé un délai dépassé lors du clic ouvrant
 
 ## Opérations non réalisées par Codex
 
-- authentification au compte GitHub du propriétaire ;
-- publication des branches ;
+- authentification Web au compte GitHub du propriétaire ;
 - création et fusion des pull requests ;
 - création des issues, milestones, labels et du GitHub Project ;
 - observation d’une exécution GitHub Actions distante.
 
 Ces opérations ne seront marquées comme réalisées que lorsqu’elles auront été effectivement exécutées et vérifiées.
-

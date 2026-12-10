@@ -27,5 +27,4 @@ Permettre à l’utilisateur de saisir, retrouver et gérer le cycle de vie esse
 
 ## État constaté
 
-Les éléments du sprint sont implémentés localement et vérifiés par les tests ainsi que par un parcours navigateur. Leur rattachement à des issues et pull requests réelles dépend encore de l’authentification GitHub.
-
+Les éléments du sprint sont implémentés, vérifiés et publiés sur les branches GitHub. Leur rattachement à des issues et pull requests réelles dépend encore de l’authentification Web GitHub.

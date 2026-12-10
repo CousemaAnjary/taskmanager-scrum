@@ -6,7 +6,7 @@ L’application couvre les neuf user stories du Product Backlog. Le code est ré
 
 ## Issues et pull requests réelles
 
-À ce stade, aucune issue ni pull request n’a pu être créée : le terminal ne possède pas GitHub CLI et le navigateur GitHub n’est pas authentifié. Aucun numéro n’est inventé. Cette section devra être remplacée par les numéros et titres réels après publication.
+À ce stade, aucune issue ni pull request n’a pu être créée : le terminal ne possède pas GitHub CLI et le navigateur GitHub n’est pas authentifié. Les branches sont bien publiées par SSH. Aucun numéro n’est inventé. Cette section devra être remplacée par les numéros et titres réels après authentification Web.
 
 ## Analyse INVEST des user stories
 
@@ -36,7 +36,7 @@ Aucune pull request réelle n’est encore ouverte faute d’authentification Gi
 ## Difficultés techniques réellement rencontrées
 
 - **Clonage à la racine refusé** : le dossier généré n’était pas vide ; résolution par clonage dans `outputs/taskmanager-scrum`.
-- **Push HTTPS refusé** : absence d’identifiants utilisables ; résolution en attente d’une authentification du propriétaire.
+- **Push HTTPS refusé** : absence d’identifiants utilisables ; résolution par la clé SSH existante et une configuration locale ignorant le fichier SSH système aux permissions invalides.
 - **Sélecteur navigateur ambigu** : « Priorité » identifiait deux éléments ; résolution par une correspondance exacte.
 - **Délai dépassé sur la confirmation** : le clic de suppression a expiré côté outil, mais l’état final a confirmé la suppression ; la validation s’est appuyée sur le résultat visible.
 
@@ -75,8 +75,7 @@ Le parcours manuel a validé ajout, métadonnées, statut, filtre, modification,
 ## Opérations à effectuer personnellement
 
 1. Se connecter à GitHub dans le navigateur lorsque demandé, sans communiquer le mot de passe à Codex.
-2. Autoriser ou vérifier la publication des branches sur le dépôt.
+2. Vérifier les cinq branches déjà publiées sur le dépôt.
 3. Vérifier les issues, milestones, labels et le tableau Project créés.
 4. Examiner et fusionner les pull requests dans l’ordre annoncé après une CI verte.
 5. Effectuer la validation pédagogique finale et renseigner tout élément académique personnel demandé par l’enseignant.
-

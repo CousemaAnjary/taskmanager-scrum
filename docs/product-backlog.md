@@ -117,3 +117,12 @@ Le backlog est ordonné par valeur et dépendances. Les estimations utilisent la
 
 Total estimé : **27 points**.
 
+## Politique de flux pour GitHub Projects
+
+Le tableau cible comporte les colonnes **À faire**, **En cours**, **En revue** et **Terminé**.
+
+- **En cours : 2 éléments au maximum** afin de limiter le travail commencé simultanément.
+- **En revue : 1 élément au maximum** afin de terminer la validation avant d’ouvrir une nouvelle revue.
+- **À faire** et **Terminé** n’ont pas de limite WIP.
+
+Les milestones prévus sont `Sprint 1 — Cycle de vie essentiel` et `Sprint 2 — Organisation et qualité`. Les labels prévus distinguent les user stories, les priorités Must/Should, les sprints et les types `feature`, `test` et `documentation`. Leur création doit être vérifiée dans GitHub avant d’être déclarée réalisée.

@@ -23,5 +23,4 @@ Aider l’utilisateur à décider quoi faire et quand, puis sécuriser les évol
 
 ## État constaté
 
-Les trois user stories et les tâches techniques sont implémentées localement. Treize tests automatisés passent. L’exécution distante du workflow reste à constater après publication des branches sur GitHub.
-
+Les trois user stories et les tâches techniques sont implémentées, et les branches sont publiées. Treize tests automatisés passent localement. L’exécution distante du workflow reste à constater après ouverture d’une pull request.
