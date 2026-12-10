@@ -75,7 +75,7 @@ Le run `48504465753` a échoué avant tout job avec une erreur YAML à la ligne 
 
 ### Pull requests refusées au workflow
 
-Le run `48504772424` a créé les objets Scrum, puis s’est terminé en échec lors de la création des PR. Le dépôt n’autorise pas actuellement GitHub Actions à créer des pull requests. Les commandes `gh pr create` exactes sont conservées dans `docs/commandes-github-restantes.md`.
+Le run `48504772424` a créé les objets Scrum, puis s’est terminé en échec lors de la création des PR. Le dépôt n’autorise pas actuellement GitHub Actions à créer des pull requests. Les commandes `gh pr create` exactes sont conservées dans [`docs/commandes-github-restantes.md`](commandes-github-restantes.md).
 
 ## Opérations non réalisées par Codex
 

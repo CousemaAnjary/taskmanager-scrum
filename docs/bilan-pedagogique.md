@@ -46,7 +46,7 @@ Conclusion : les stories respectent globalement INVEST, avec deux dépendances f
 
 ## Pull requests
 
-Aucune pull request réelle n’est encore ouverte. La tentative avec le `GITHUB_TOKEN` a été refusée par les réglages GitHub. Les quatre commandes exactes figurent dans `docs/commandes-github-restantes.md`. L’ordre d’intégration reste : CRUD, organisation, CI, puis documentation.
+Aucune pull request réelle n’est encore ouverte. La tentative avec le `GITHUB_TOKEN` a été refusée par les réglages GitHub. Les quatre commandes exactes figurent dans [`docs/commandes-github-restantes.md`](commandes-github-restantes.md). L’ordre d’intégration reste : CRUD, organisation, CI, puis documentation.
 
 ## Difficultés techniques réellement rencontrées
 
@@ -91,7 +91,7 @@ Le parcours manuel a validé ajout, métadonnées, statut, filtre, modification,
 
 ## Opérations à effectuer personnellement
 
-1. Exécuter les commandes de `docs/commandes-github-restantes.md` après authentification de GitHub CLI.
+1. Exécuter les commandes de [`docs/commandes-github-restantes.md`](commandes-github-restantes.md) après authentification de GitHub CLI.
 2. Configurer la vue du Project en quatre colonnes et respecter WIP 2 en cours / 1 en revue.
 3. Examiner et fusionner les pull requests dans l’ordre annoncé après une CI verte.
 4. Effectuer la validation pédagogique finale et renseigner tout élément académique personnel demandé par l’enseignant.
