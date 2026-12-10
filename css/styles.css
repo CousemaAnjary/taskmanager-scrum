@@ -331,6 +331,121 @@ h2 {
   margin-top: 1.5rem;
 }
 
+.task-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.85rem;
+  align-items: center;
+  padding: 1rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.task-card:hover {
+  border-color: #c1c9d8;
+  transform: translateY(-1px);
+}
+
+.task-card.completed {
+  background: #fafbfc;
+}
+
+.task-toggle {
+  display: grid;
+  width: 1.7rem;
+  height: 1.7rem;
+  padding: 0;
+  color: #fff;
+  background: #fff;
+  border: 2px solid #c7cdd8;
+  border-radius: 0.5rem;
+  font-weight: 800;
+  place-items: center;
+}
+
+.task-toggle[aria-pressed="true"] {
+  background: var(--success);
+  border-color: var(--success);
+}
+
+.task-content {
+  min-width: 0;
+}
+
+.task-content h3 {
+  font-size: 1rem;
+  font-weight: 680;
+}
+
+.completed .task-content h3 {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.task-content p {
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.7rem;
+  align-items: center;
+}
+
+.priority-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.priority-low {
+  color: var(--success);
+  background: #e8f7ef;
+}
+
+.priority-medium {
+  color: var(--warning);
+  background: #fff2e5;
+}
+
+.priority-high {
+  color: var(--danger);
+  background: #ffebeb;
+}
+
+.task-actions {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.icon-button {
+  min-height: 2.2rem;
+  padding: 0.4rem 0.6rem;
+  color: var(--muted);
+  background: var(--surface-soft);
+  border: 0;
+  border-radius: 0.55rem;
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+
+.icon-button:hover {
+  color: var(--ink);
+}
+
+.icon-button.danger:hover {
+  color: var(--danger);
+  background: #fff0f0;
+}
+
 .empty-state {
   display: grid;
   max-width: 360px;
@@ -442,6 +557,14 @@ a:focus-visible {
   .filter-button {
     flex: 1;
   }
+
+  .task-card {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .task-actions {
+    grid-column: 2;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -453,4 +576,3 @@ a:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
-
