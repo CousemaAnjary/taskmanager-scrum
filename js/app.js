@@ -2,16 +2,26 @@ import { TaskService } from './task-service.js';
 
 const service = new TaskService();
 let editingTaskId = null;
+let currentFilter = 'all';
+
+const priorityLabels = {
+  low: 'Basse',
+  medium: 'Moyenne',
+  high: 'Haute',
+};
 
 const elements = {
   cancelEdit: document.querySelector('#cancel-edit'),
   currentDate: document.querySelector('#current-date'),
+  dueDateInput: document.querySelector('#task-due-date'),
   emptyState: document.querySelector('#empty-state'),
+  filterButtons: [...document.querySelectorAll('[data-filter]')],
   form: document.querySelector('#task-form'),
   formTitle: document.querySelector('#form-title'),
   progressBar: document.querySelector('#progress-bar'),
   progressDetail: document.querySelector('#progress-detail'),
   progressValue: document.querySelector('#progress-value'),
+  priorityInput: document.querySelector('#task-priority'),
   submitTask: document.querySelector('#submit-task'),
   taskCount: document.querySelector('#task-count'),
   taskList: document.querySelector('#task-list'),
@@ -63,7 +73,18 @@ function createTaskCard(task) {
   const title = document.createElement('h3');
   title.textContent = task.title;
   const meta = document.createElement('p');
-  meta.textContent = task.completed ? 'Terminée' : 'À faire';
+  meta.className = 'task-meta';
+  const priority = document.createElement('span');
+  priority.className = `priority-badge priority-${task.priority ?? 'medium'}`;
+  priority.textContent = `Priorité ${priorityLabels[task.priority] ?? priorityLabels.medium}`;
+  meta.append(priority);
+
+  if (task.dueDate) {
+    const dueDate = document.createElement('span');
+    dueDate.textContent = `Échéance ${new Intl.DateTimeFormat('fr-FR').format(new Date(`${task.dueDate}T00:00:00`))}`;
+    meta.append(dueDate);
+  }
+
   content.append(title, meta);
 
   const actions = document.createElement('div');
@@ -88,11 +109,18 @@ function updateProgress(tasks) {
 }
 
 function render() {
-  const tasks = service.getAll();
-  elements.taskList.replaceChildren(...tasks.map(createTaskCard));
-  elements.taskCount.textContent = String(tasks.length);
-  elements.emptyState.classList.toggle('hidden', tasks.length > 0);
-  updateProgress(tasks);
+  const allTasks = service.getAll();
+  const visibleTasks = service.getFiltered(currentFilter);
+  elements.taskList.replaceChildren(...visibleTasks.map(createTaskCard));
+  elements.taskCount.textContent = String(allTasks.length);
+  elements.emptyState.classList.toggle('hidden', visibleTasks.length > 0);
+  elements.emptyState.querySelector('h3').textContent = allTasks.length === 0
+    ? 'Une journée bien ordonnée commence ici.'
+    : 'Aucune tâche dans cette vue.';
+  elements.emptyState.querySelector('p').textContent = allTasks.length === 0
+    ? 'Ajoutez votre première tâche pour lancer votre progression.'
+    : 'Choisissez un autre filtre pour retrouver vos tâches.';
+  updateProgress(allTasks);
 }
 
 function resetForm() {
@@ -111,6 +139,8 @@ function startEditing(taskId) {
 
   editingTaskId = taskId;
   elements.titleInput.value = task.title;
+  elements.priorityInput.value = task.priority ?? 'medium';
+  elements.dueDateInput.value = task.dueDate ?? '';
   elements.formTitle.textContent = 'Modifier la tâche';
   elements.submitTask.textContent = 'Enregistrer les modifications';
   elements.cancelEdit.classList.remove('hidden');
@@ -120,14 +150,18 @@ function startEditing(taskId) {
 
 elements.form.addEventListener('submit', (event) => {
   event.preventDefault();
-  const title = elements.titleInput.value;
+  const values = {
+    title: elements.titleInput.value,
+    priority: elements.priorityInput.value,
+    dueDate: elements.dueDateInput.value,
+  };
 
   try {
     if (editingTaskId) {
-      service.update(editingTaskId, { title });
+      service.update(editingTaskId, values);
       showToast('Tâche mise à jour.');
     } else {
-      service.add(title);
+      service.add(values);
       showToast('Tâche ajoutée.');
     }
 
@@ -146,6 +180,18 @@ elements.titleInput.addEventListener('input', () => {
 });
 
 elements.cancelEdit.addEventListener('click', resetForm);
+
+elements.filterButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    currentFilter = button.dataset.filter;
+    elements.filterButtons.forEach((filterButton) => {
+      const isActive = filterButton === button;
+      filterButton.classList.toggle('active', isActive);
+      filterButton.setAttribute('aria-pressed', String(isActive));
+    });
+    render();
+  });
+});
 
 elements.taskList.addEventListener('click', (event) => {
   const button = event.target.closest('button[data-action]');
@@ -175,4 +221,3 @@ elements.taskList.addEventListener('click', (event) => {
 });
 
 render();
-

@@ -390,6 +390,37 @@ h2 {
   font-size: 0.8rem;
 }
 
+.task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.7rem;
+  align-items: center;
+}
+
+.priority-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.priority-low {
+  color: var(--success);
+  background: #e8f7ef;
+}
+
+.priority-medium {
+  color: var(--warning);
+  background: #fff2e5;
+}
+
+.priority-high {
+  color: var(--danger);
+  background: #ffebeb;
+}
+
 .task-actions {
   display: flex;
   gap: 0.35rem;
