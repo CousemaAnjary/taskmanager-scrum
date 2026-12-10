@@ -1,0 +1,199 @@
+name: Amorçage GitHub Scrum
+
+on:
+  push:
+    branches: [automation/github-bootstrap]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  bootstrap:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+
+    steps:
+      - name: Créer les labels, milestones, issues et pull requests
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          ensure_label() {
+            gh label create "$1" --repo "$REPO" --color "$2" --description "$3" --force
+          }
+
+          ensure_milestone() {
+            local title="$1" description="$2" number
+            number=$(gh api "repos/$REPO/milestones?state=all&per_page=100" \
+              --jq ".[] | select(.title == \"$title\") | .number" | head -n 1)
+            if [[ -z "$number" ]]; then
+              gh api --method POST "repos/$REPO/milestones" \
+                -f title="$title" -f description="$description" --jq '.number'
+            else
+              printf '%s\n' "$number"
+            fi
+          }
+
+          ensure_issue() {
+            local title="$1" body="$2" milestone="$3" labels="$4" number
+            number=$(gh issue list --repo "$REPO" --state all --limit 100 \
+              --json number,title \
+              --jq ".[] | select(.title == \"$title\") | .number" | head -n 1)
+            if [[ -z "$number" ]]; then
+              gh issue create --repo "$REPO" --title "$title" --body "$body" \
+                --milestone "$milestone" --label "$labels" >/tmp/issue-url
+              number=$(sed 's#.*/##' /tmp/issue-url)
+            fi
+            printf '%s\n' "$number"
+          }
+
+          user_story_body() {
+            printf '%s\n\n## Critères d’acceptation\n- [ ] %s\n- [ ] %s\n- [ ] %s\n\n**Story points : %s**\n' \
+              "$1" "$2" "$3" "$4" "$5"
+          }
+
+          ensure_pr() {
+            local head="$1" title="$2" body="$3" number
+            number=$(gh pr list --repo "$REPO" --state all --head "$head" \
+              --json number --jq '.[0].number // empty')
+            if [[ -z "$number" ]]; then
+              gh pr create --repo "$REPO" --base main --head "$head" \
+                --title "$title" --body "$body"
+            else
+              printf 'PR #%s existe déjà pour %s\n' "$number" "$head"
+            fi
+          }
+
+          ensure_label 'type: user-story' '1D76DB' 'User story du Product Backlog'
+          ensure_label 'type: technique' '5319E7' 'Travail technique ou qualité'
+          ensure_label 'priority: must' 'B60205' 'Priorité Must have'
+          ensure_label 'priority: should' 'FBCA04' 'Priorité Should have'
+          ensure_label 'sprint: 1' '0E8A16' 'Prévu dans le Sprint 1'
+          ensure_label 'sprint: 2' '006B75' 'Prévu dans le Sprint 2'
+          ensure_label 'documentation' '0075CA' 'Documentation du projet'
+          ensure_label 'tests' '7057FF' 'Tests et intégration continue'
+
+          sprint_1='Sprint 1 — Cycle de vie essentiel'
+          sprint_2='Sprint 2 — Organisation et qualité'
+          ensure_milestone "$sprint_1" \
+            'Permettre de saisir, retrouver et gérer le cycle de vie essentiel des tâches.' >/dev/null
+          ensure_milestone "$sprint_2" \
+            'Prioriser, planifier, filtrer et sécuriser les évolutions par la CI.' >/dev/null
+
+          issue_1=$(ensure_issue 'US-01 — Ajouter une tâche' \
+            "$(user_story_body \
+              'En tant qu’utilisateur, je veux ajouter une tâche avec un intitulé afin de ne pas oublier une action à réaliser.' \
+              'Un intitulé non vide permet de créer une tâche.' \
+              'La tâche apparaît immédiatement avec le statut « À faire ».' \
+              'Un intitulé composé uniquement d’espaces est refusé avec un message compréhensible.' '3')" \
+            "$sprint_1" 'type: user-story,priority: must,sprint: 1')
+
+          issue_2=$(ensure_issue 'US-02 — Consulter mes tâches' \
+            "$(user_story_body \
+              'En tant qu’utilisateur, je veux voir la liste de mes tâches afin de connaître le travail restant et accompli.' \
+              'Toutes les tâches enregistrées sont affichées au chargement.' \
+              'Chaque tâche affiche au minimum son intitulé et son état.' \
+              'Un état vide explique comment commencer.' '3')" \
+            "$sprint_1" 'type: user-story,priority: must,sprint: 1')
+
+          issue_3=$(ensure_issue 'US-03 — Marquer une tâche comme terminée' \
+            "$(user_story_body \
+              'En tant qu’utilisateur, je veux basculer l’état d’une tâche afin de suivre ma progression.' \
+              'Une tâche active peut être marquée comme terminée.' \
+              'Une tâche terminée peut être réactivée.' \
+              'La progression globale est recalculée.' '2')" \
+            "$sprint_1" 'type: user-story,priority: must,sprint: 1')
+
+          issue_4=$(ensure_issue 'US-04 — Modifier une tâche' \
+            "$(user_story_body \
+              'En tant qu’utilisateur, je veux corriger une tâche afin de garder une liste exacte.' \
+              'L’action « Modifier » préremplit le formulaire.' \
+              'L’enregistrement met à jour la tâche sans doublon.' \
+              'L’utilisateur peut annuler sans modifier la tâche.' '3')" \
+            "$sprint_1" 'type: user-story,priority: must,sprint: 1')
+
+          issue_5=$(ensure_issue 'US-05 — Supprimer une tâche' \
+            "$(user_story_body \
+              'En tant qu’utilisateur, je veux supprimer une tâche devenue inutile afin de garder une liste pertinente.' \
+              'L’action demande une confirmation.' \
+              'Une confirmation retire la tâche du stockage local.' \
+              'Une annulation conserve la tâche.' '2')" \
+            "$sprint_1" 'type: user-story,priority: should,sprint: 1')
+
+          issue_6=$(ensure_issue 'US-06 — Filtrer les tâches par statut' \
+            "$(user_story_body \
+              'En tant qu’utilisateur, je veux filtrer les tâches par statut afin de me concentrer sur la bonne vue.' \
+              '« Toutes » affiche toutes les tâches.' \
+              '« À faire » exclut les tâches terminées.' \
+              '« Terminées » exclut les tâches actives.' '3')" \
+            "$sprint_2" 'type: user-story,priority: should,sprint: 2')
+
+          issue_7=$(ensure_issue 'US-07 — Retrouver mes tâches après fermeture' \
+            "$(user_story_body \
+              'En tant qu’utilisateur, je veux conserver mes tâches dans mon navigateur afin de reprendre mon organisation lors d’une prochaine visite.' \
+              'Chaque mutation met à jour LocalStorage.' \
+              'Les tâches sont restaurées après rechargement.' \
+              'Des données locales illisibles ne bloquent pas l’application.' '5')" \
+            "$sprint_1" 'type: user-story,priority: must,sprint: 1')
+
+          issue_8=$(ensure_issue 'US-08 — Prioriser une tâche' \
+            "$(user_story_body \
+              'En tant qu’utilisateur, je veux attribuer une priorité afin de traiter d’abord ce qui compte le plus.' \
+              'Une priorité peut être choisie à la création et à la modification.' \
+              'La priorité moyenne est proposée par défaut.' \
+              'La priorité est affichée avec un libellé lisible.' '3')" \
+            "$sprint_2" 'type: user-story,priority: should,sprint: 2')
+
+          issue_9=$(ensure_issue 'US-09 — Planifier une échéance' \
+            "$(user_story_body \
+              'En tant qu’utilisateur, je veux associer une échéance facultative afin de planifier mon travail.' \
+              'Une date peut être choisie à la création et à la modification.' \
+              'L’absence de date reste autorisée.' \
+              'La date est affichée en français sans décalage de jour.' '3')" \
+            "$sprint_2" 'type: user-story,priority: should,sprint: 2')
+
+          tech_body=$(printf '%s\n' \
+            'Configurer l’intégration continue pour exécuter les tests sur chaque pull request vers `main`.' '' \
+            '## Critères d’acceptation' \
+            '- [ ] Déclenchement sur les pull requests vers `main`.' \
+            '- [ ] Tests exécutés sur Node.js 20 et 22.' \
+            '- [ ] Un échec de test fait échouer le job.')
+          issue_10=$(ensure_issue 'TECH-01 — Automatiser les tests avec GitHub Actions' \
+            "$tech_body" "$sprint_2" 'type: technique,tests,sprint: 2')
+
+          docs_body=$(printf '%s\n' \
+            'Produire les livrables Scrum, la Definition of Done, le journal factuel et le bilan pédagogique.' '' \
+            '## Critères d’acceptation' \
+            '- [ ] Les fichiers demandés sont présents dans `docs/`.' \
+            '- [ ] Les actions Codex et utilisateur sont distinguées.' \
+            '- [ ] Aucun événement fictif n’est présenté comme réel.')
+          issue_11=$(ensure_issue 'DOC-01 — Finaliser les livrables Scrum et le bilan' \
+            "$docs_body" "$sprint_2" 'type: technique,documentation,sprint: 2')
+
+          pr_failed=0
+          pr_1_body=$(printf '%s\n' '## Résumé' \
+            '- service métier et persistance locale ;' '- actions CRUD ;' '- tests unitaires.' '' \
+            "Closes #$issue_1" "Closes #$issue_2" "Closes #$issue_3" \
+            "Closes #$issue_4" "Closes #$issue_5" "Closes #$issue_7")
+          ensure_pr 'feature/task-crud' 'feat: livrer le cycle de vie essentiel des tâches' "$pr_1_body" || pr_failed=1
+
+          pr_2_body=$(printf '%s\n' '## Résumé' \
+            '- priorités et échéances ;' '- filtres de statut ;' '- tests métier complétés.' '' \
+            "Closes #$issue_6" "Closes #$issue_8" "Closes #$issue_9")
+          ensure_pr 'feature/task-organization' 'feat: ajouter priorités échéances et filtres' "$pr_2_body" || pr_failed=1
+
+          pr_3_body=$(printf '%s\n' '## Résumé' \
+            '- tests de structure ;' '- CI Node.js 20 et 22 ;' '- verrou npm reproductible.' '' \
+            "Closes #$issue_10")
+          ensure_pr 'test/ci-pipeline' 'test: automatiser les contrôles avec GitHub Actions' "$pr_3_body" || pr_failed=1
+
+          pr_4_body=$(printf '%s\n' '## Résumé' \
+            '- Product Backlog et sprints ;' '- Definition of Done et limite WIP ;' \
+            '- journal, tests et bilan pédagogique.' '' "Closes #$issue_11")
+          ensure_pr 'docs/scrum-deliverables' 'docs: livrer la documentation Scrum et le bilan' "$pr_4_body" || pr_failed=1
+
+          exit "$pr_failed"
