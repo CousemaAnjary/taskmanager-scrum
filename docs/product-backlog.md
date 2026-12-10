@@ -1,6 +1,6 @@
 # Product Backlog — TaskManager
 
-Le backlog est ordonné par valeur et dépendances. Les estimations utilisent la suite de Fibonacci. Les identifiants `US-xx` restent stables dans la documentation ; les numéros GitHub seront ajoutés après authentification du dépôt.
+Le backlog est ordonné par valeur et dépendances. Les estimations utilisent la suite de Fibonacci. Les identifiants `US-xx` restent stables dans la documentation et correspondent aux issues GitHub réelles **#1 à #9**.
 
 ## US-01 — Ajouter une tâche
 
@@ -103,17 +103,17 @@ Le backlog est ordonné par valeur et dépendances. Les estimations utilisent la
 
 ## Vue synthétique
 
-| Rang | ID | User story | Priorité | Points | Sprint |
-|---:|---|---|---|---:|---|
-| 1 | US-01 | Ajouter une tâche | Must | 3 | Sprint 1 |
-| 2 | US-02 | Consulter mes tâches | Must | 3 | Sprint 1 |
-| 3 | US-07 | Retrouver mes tâches après fermeture | Must | 5 | Sprint 1 |
-| 4 | US-03 | Marquer une tâche comme terminée | Must | 2 | Sprint 1 |
-| 5 | US-04 | Modifier une tâche | Must | 3 | Sprint 1 |
-| 6 | US-05 | Supprimer une tâche | Should | 2 | Sprint 1 |
-| 7 | US-08 | Prioriser une tâche | Should | 3 | Sprint 2 |
-| 8 | US-09 | Planifier une échéance | Should | 3 | Sprint 2 |
-| 9 | US-06 | Filtrer les tâches par statut | Should | 3 | Sprint 2 |
+| Rang | ID | Issue | User story | Priorité | Points | Sprint |
+|---:|---|---:|---|---|---:|---|
+| 1 | US-01 | #1 | Ajouter une tâche | Must | 3 | Sprint 1 |
+| 2 | US-02 | #2 | Consulter mes tâches | Must | 3 | Sprint 1 |
+| 3 | US-07 | #7 | Retrouver mes tâches après fermeture | Must | 5 | Sprint 1 |
+| 4 | US-03 | #3 | Marquer une tâche comme terminée | Must | 2 | Sprint 1 |
+| 5 | US-04 | #4 | Modifier une tâche | Must | 3 | Sprint 1 |
+| 6 | US-05 | #5 | Supprimer une tâche | Should | 2 | Sprint 1 |
+| 7 | US-08 | #8 | Prioriser une tâche | Should | 3 | Sprint 2 |
+| 8 | US-09 | #9 | Planifier une échéance | Should | 3 | Sprint 2 |
+| 9 | US-06 | #6 | Filtrer les tâches par statut | Should | 3 | Sprint 2 |
 
 Total estimé : **27 points**.
 
@@ -125,4 +125,4 @@ Le tableau cible comporte les colonnes **À faire**, **En cours**, **En revue** 
 - **En revue : 1 élément au maximum** afin de terminer la validation avant d’ouvrir une nouvelle revue.
 - **À faire** et **Terminé** n’ont pas de limite WIP.
 
-Les milestones prévus sont `Sprint 1 — Cycle de vie essentiel` et `Sprint 2 — Organisation et qualité`. Les labels prévus distinguent les user stories, les priorités Must/Should, les sprints et les types `feature`, `test` et `documentation`. Leur création doit être vérifiée dans GitHub avant d’être déclarée réalisée.
+Les milestones réels sont **#1 `Sprint 1 — Cycle de vie essentiel`** et **#2 `Sprint 2 — Organisation et qualité`**. Huit labels spécifiques distinguent les user stories, travaux techniques, priorités, sprints, tests et documentation.

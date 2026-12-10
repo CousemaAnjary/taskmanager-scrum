@@ -44,6 +44,13 @@ Ce journal distingue les actions réellement effectuées des opérations encore 
 - Création de `docs/scrum-deliverables`.
 - Rédaction du Product Backlog, des deux sprints, de la Definition of Done, des tests, de la rétrospective et du présent journal.
 
+### Objets GitHub et CI distante
+
+- Création de la branche `automation/github-bootstrap` et d’un workflow ponctuel d’amorçage.
+- Création réelle de 8 labels, 2 milestones et 11 issues GitHub.
+- Vérification du run CI `48505226025` : succès sur Node.js 20 et Node.js 22.
+- Tentative de création automatisée de 4 pull requests ; GitHub a refusé cette opération au `GITHUB_TOKEN` du workflow.
+
 ## Problèmes réellement observés et solutions
 
 ### Dépôt de travail initial non clonable à sa racine
@@ -62,11 +69,18 @@ Le libellé « Priorité » correspondait à la fois à une section contenant le
 
 L’outil d’automatisation a signalé un délai dépassé lors du clic ouvrant `window.confirm`. L’état suivant a cependant confirmé la suppression et le message « Tâche supprimée ». La vérification a donc été fondée sur l’état final visible, pas sur le retour du clic.
 
+### Première version du workflow d’amorçage invalide
+
+Le run `48504465753` a échoué avant tout job avec une erreur YAML à la ligne 90, due à des blocs multilignes mal indentés. Le workflow a été réécrit avec une génération Bash compacte. Le run suivant a créé les labels, milestones et issues attendus.
+
+### Pull requests refusées au workflow
+
+Le run `48504772424` a créé les objets Scrum, puis s’est terminé en échec lors de la création des PR. Le dépôt n’autorise pas actuellement GitHub Actions à créer des pull requests. Les commandes `gh pr create` exactes sont conservées dans `docs/commandes-github-restantes.md`.
+
 ## Opérations non réalisées par Codex
 
-- authentification Web au compte GitHub du propriétaire ;
 - création et fusion des pull requests ;
-- création des issues, milestones, labels et du GitHub Project ;
-- observation d’une exécution GitHub Actions distante.
+- création et configuration du GitHub Project ;
+- revue et fusion des pull requests.
 
 Ces opérations ne seront marquées comme réalisées que lorsqu’elles auront été effectivement exécutées et vérifiées.

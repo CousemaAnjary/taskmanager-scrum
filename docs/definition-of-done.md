@@ -10,7 +10,7 @@ Un élément est considéré « Done » lorsque tous les critères applicables c
 - [x] Les contrôles interactifs disposent de libellés accessibles et d’un focus visible.
 - [x] La documentation utilisateur ou technique touchée est mise à jour.
 - [ ] Une pull request liée à l’issue a été relue et intégrée sur GitHub.
-- [ ] Le workflow GitHub Actions de la pull request est vert.
+- [x] Le workflow GitHub Actions est vert sur Node.js 20 et 22.
+- [ ] Le même workflow a été observé vert dans le contexte d’une pull request.
 
-Les deux derniers critères ne peuvent être cochés qu’après authentification, publication et traitement réel des pull requests. Ils ne sont pas déclarés accomplis par anticipation.
-
+Les critères relatifs à la revue et au contexte pull request ne peuvent être cochés qu’après création et traitement réel des PR. Ils ne sont pas déclarés accomplis par anticipation.

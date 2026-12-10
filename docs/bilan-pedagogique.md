@@ -6,7 +6,21 @@ L’application couvre les neuf user stories du Product Backlog. Le code est ré
 
 ## Issues et pull requests réelles
 
-À ce stade, aucune issue ni pull request n’a pu être créée : le terminal ne possède pas GitHub CLI et le navigateur GitHub n’est pas authentifié. Les branches sont bien publiées par SSH. Aucun numéro n’est inventé. Cette section devra être remplacée par les numéros et titres réels après authentification Web.
+Les issues GitHub réelles sont :
+
+- **#1** US-01 — Ajouter une tâche ;
+- **#2** US-02 — Consulter mes tâches ;
+- **#3** US-03 — Marquer une tâche comme terminée ;
+- **#4** US-04 — Modifier une tâche ;
+- **#5** US-05 — Supprimer une tâche ;
+- **#6** US-06 — Filtrer les tâches par statut ;
+- **#7** US-07 — Retrouver mes tâches après fermeture ;
+- **#8** US-08 — Prioriser une tâche ;
+- **#9** US-09 — Planifier une échéance ;
+- **#10** TECH-01 — Automatiser les tests avec GitHub Actions ;
+- **#11** DOC-01 — Finaliser les livrables Scrum et le bilan.
+
+Les milestones réels sont **#1 Sprint 1 — Cycle de vie essentiel** et **#2 Sprint 2 — Organisation et qualité**. Aucune pull request n’est encore ouverte : GitHub Actions n’est pas autorisé à en créer dans ce dépôt.
 
 ## Analyse INVEST des user stories
 
@@ -28,10 +42,11 @@ Conclusion : les stories respectent globalement INVEST, avec deux dépendances f
 - `feature/task-organization` — priorités, échéances et filtres ;
 - `test/ci-pipeline` — tests de structure et GitHub Actions ;
 - `docs/scrum-deliverables` — livrables Scrum et bilan.
+- `automation/github-bootstrap` — amorçage ponctuel des objets Scrum GitHub.
 
 ## Pull requests
 
-Aucune pull request réelle n’est encore ouverte faute d’authentification GitHub. Le plan d’intégration est : CRUD, organisation, CI, puis documentation. Les numéros seront ajoutés uniquement après création vérifiée.
+Aucune pull request réelle n’est encore ouverte. La tentative avec le `GITHUB_TOKEN` a été refusée par les réglages GitHub. Les quatre commandes exactes figurent dans `docs/commandes-github-restantes.md`. L’ordre d’intégration reste : CRUD, organisation, CI, puis documentation.
 
 ## Difficultés techniques réellement rencontrées
 
@@ -39,20 +54,22 @@ Aucune pull request réelle n’est encore ouverte faute d’authentification Gi
 - **Push HTTPS refusé** : absence d’identifiants utilisables ; résolution par la clé SSH existante et une configuration locale ignorant le fichier SSH système aux permissions invalides.
 - **Sélecteur navigateur ambigu** : « Priorité » identifiait deux éléments ; résolution par une correspondance exacte.
 - **Délai dépassé sur la confirmation** : le clic de suppression a expiré côté outil, mais l’état final a confirmé la suppression ; la validation s’est appuyée sur le résultat visible.
+- **Workflow YAML invalide** : le premier run a échoué à la ligne 90 ; résolution par réécriture sans blocs multilignes non indentés.
+- **Création de PR interdite au workflow** : les issues et milestones ont été créés, mais pas les PR ; commandes utilisateur exactes documentées.
 
 ## Definition of Done
 
 | Critère | État | Preuve |
 |---|---|---|
 | Critères d’acceptation satisfaits | Respecté localement | Tests et parcours navigateur |
-| Branche et commits descriptifs | Respecté localement | 5 branches, commits progressifs |
+| Branche et commits descriptifs | Respecté | Branches publiées et commits progressifs |
 | Tests automatisés réussis | Respecté | 13/13 |
 | Parcours navigateur contrôlé | Respecté | Scénario documenté dans `docs/tests.md` |
-| Responsive | Respecté | Breakpoints 850 px et 560 px, contrôle visuel à finaliser sur plusieurs appareils |
+| Responsive | Respecté | Breakpoints 850 px et 560 px, contrôle visuel mobile effectué |
 | Accessibilité de base | Respecté | Labels, focus visible, région live, lien d’évitement |
 | Documentation mise à jour | Respecté | Livrables présents dans `docs/` |
-| PR relue et intégrée | Non respecté à ce stade | Authentification requise |
-| CI distante verte | Non respecté à ce stade | Branches non publiées |
+| PR relue et intégrée | Non respecté à ce stade | PR non créées |
+| CI distante verte | Respecté hors PR | Run 48505226025 vert sur Node 20 et 22 |
 
 ## Résultats des tests
 
@@ -74,8 +91,7 @@ Le parcours manuel a validé ajout, métadonnées, statut, filtre, modification,
 
 ## Opérations à effectuer personnellement
 
-1. Se connecter à GitHub dans le navigateur lorsque demandé, sans communiquer le mot de passe à Codex.
-2. Vérifier les cinq branches déjà publiées sur le dépôt.
-3. Vérifier les issues, milestones, labels et le tableau Project créés.
-4. Examiner et fusionner les pull requests dans l’ordre annoncé après une CI verte.
-5. Effectuer la validation pédagogique finale et renseigner tout élément académique personnel demandé par l’enseignant.
+1. Exécuter les commandes de `docs/commandes-github-restantes.md` après authentification de GitHub CLI.
+2. Configurer la vue du Project en quatre colonnes et respecter WIP 2 en cours / 1 en revue.
+3. Examiner et fusionner les pull requests dans l’ordre annoncé après une CI verte.
+4. Effectuer la validation pédagogique finale et renseigner tout élément académique personnel demandé par l’enseignant.
