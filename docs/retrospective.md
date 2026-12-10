@@ -1,0 +1,33 @@
+# Rétrospective de l’exercice
+
+Cette rétrospective décrit le travail technique effectivement réalisé. Elle ne prétend pas qu’une réunion Scrum ou qu’une équipe multipartite a existé.
+
+## Ce qui a bien fonctionné
+
+- Le découpage en quatre branches thématiques rend l’évolution lisible.
+- La logique métier isolée du DOM a permis de tester les règles sans dépendance externe.
+- Les tests ont progressé de 0 à 7, puis 10 et enfin 13 cas réussis.
+- Le parcours navigateur a complété les tests unitaires en couvrant la persistance et les interactions visibles.
+- L’interface utilise des libellés explicites, un focus visible et une mise en page responsive.
+
+## Ce qui a freiné le travail
+
+- Le dépôt GitHub était vide et le terminal n’était pas authentifié, bloquant le push et les objets GitHub réels.
+- L’automatisation du navigateur a rencontré un sélecteur ambigu puis un délai dépassé autour de la boîte de confirmation.
+- L’absence d’un test end-to-end conservé dans le dépôt laisse le parcours UI dépendant d’une vérification manuelle.
+
+## Améliorations proposées
+
+- Authentifier GitHub en début de prochaine session afin de créer les issues avant les branches et de lier chaque PR dès son ouverture.
+- Ajouter un framework end-to-end léger pour rejouer automatiquement le scénario principal.
+- Ajouter un contrôle statique du JavaScript et du CSS si le périmètre pédagogique accepte des dépendances de développement.
+- Mesurer la vélocité seulement après plusieurs sprints réels, au lieu de confondre capacité d’entraînement et historique.
+- Appliquer une limite WIP de **2 éléments en cours** et de **1 élément en revue**, puis observer son effet sur le flux.
+
+## Actions retenues
+
+1. Publier les branches et traiter les PR dans l’ordre des dépendances.
+2. Vérifier le workflow GitHub Actions sur chaque PR.
+3. Mettre à jour le bilan avec les numéros réels, sans valeur fictive.
+4. Envisager des tests end-to-end comme prochain incrément technique.
+
