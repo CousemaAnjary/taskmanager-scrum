@@ -1,4 +1,5 @@
 export const STORAGE_KEY = 'taskmanager.tasks.v1';
+export const PRIORITIES = ['low', 'medium', 'high'];
 
 function createId() {
   if (globalThis.crypto?.randomUUID) {
@@ -10,6 +11,16 @@ function createId() {
 
 export function normalizeTitle(title) {
   return String(title ?? '').trim().replace(/\s+/g, ' ');
+}
+
+function normalizePriority(priority) {
+  return PRIORITIES.includes(priority) ? priority : 'medium';
+}
+
+function normalizeDueDate(dueDate) {
+  if (!dueDate) return '';
+  const value = String(dueDate);
+  return /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : '';
 }
 
 export class TaskService {
@@ -26,8 +37,9 @@ export class TaskService {
     }
   }
 
-  add(title) {
-    const normalizedTitle = normalizeTitle(title);
+  add(input) {
+    const values = typeof input === 'string' ? { title: input } : input;
+    const normalizedTitle = normalizeTitle(values?.title);
 
     if (!normalizedTitle) {
       throw new Error('Le titre de la tâche est obligatoire.');
@@ -37,6 +49,8 @@ export class TaskService {
       id: createId(),
       title: normalizedTitle,
       completed: false,
+      priority: normalizePriority(values?.priority),
+      dueDate: normalizeDueDate(values?.dueDate),
       createdAt: new Date().toISOString(),
     };
 
@@ -61,6 +75,8 @@ export class TaskService {
       ...tasks[taskIndex],
       ...changes,
       title: normalizedTitle,
+      priority: normalizePriority(changes.priority ?? tasks[taskIndex].priority),
+      dueDate: normalizeDueDate(changes.dueDate ?? tasks[taskIndex].dueDate),
       updatedAt: new Date().toISOString(),
     };
     tasks[taskIndex] = updatedTask;
@@ -89,8 +105,21 @@ export class TaskService {
     return true;
   }
 
+  getFiltered(status = 'all') {
+    const tasks = this.getAll();
+
+    if (status === 'active') {
+      return tasks.filter((task) => !task.completed);
+    }
+
+    if (status === 'completed') {
+      return tasks.filter((task) => task.completed);
+    }
+
+    return tasks;
+  }
+
   #save(tasks) {
     this.storage.setItem(STORAGE_KEY, JSON.stringify(tasks));
   }
 }
-

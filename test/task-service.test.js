@@ -37,7 +37,31 @@ describe('TaskService', () => {
 
     assert.equal(task.title, 'Écrire les tests');
     assert.equal(task.completed, false);
+    assert.equal(task.priority, 'medium');
+    assert.equal(task.dueDate, '');
     assert.equal(service.getAll().length, 1);
+  });
+
+  test('enregistre la priorité et l’échéance', () => {
+    const task = service.add({
+      title: 'Livrer le sprint',
+      priority: 'high',
+      dueDate: '2026-12-18',
+    });
+
+    assert.equal(task.priority, 'high');
+    assert.equal(task.dueDate, '2026-12-18');
+  });
+
+  test('remplace une priorité inconnue et une date invalide par des valeurs sûres', () => {
+    const task = service.add({
+      title: 'Contrôler les données',
+      priority: 'urgente',
+      dueDate: 'demain',
+    });
+
+    assert.equal(task.priority, 'medium');
+    assert.equal(task.dueDate, '');
   });
 
   test('refuse une tâche sans titre', () => {
@@ -70,5 +94,14 @@ describe('TaskService', () => {
     storage.setItem(STORAGE_KEY, '{invalide');
     assert.deepEqual(service.getAll(), []);
   });
-});
 
+  test('filtre les tâches selon leur statut', () => {
+    const activeTask = service.add('À réaliser');
+    const completedTask = service.add('Déjà réalisée');
+    service.toggle(completedTask.id);
+
+    assert.deepEqual(service.getFiltered('active').map(({ id }) => id), [activeTask.id]);
+    assert.deepEqual(service.getFiltered('completed').map(({ id }) => id), [completedTask.id]);
+    assert.equal(service.getFiltered('all').length, 2);
+  });
+});
